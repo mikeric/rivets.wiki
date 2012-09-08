@@ -99,5 +99,5 @@ If your binding declaration does not match any of the above routines, it will fa
 ```
 
 ```html
-<li data-id="item.id">
+<li data-id="item.id" data-text="item.title"></li>
 ```

@@ -1,4 +1,4 @@
-A basic rundown on how to use the core binding routines to form binding declarations.
+A basic rundown on the core binding routines included with Rivets.js.
 
 ### text
 

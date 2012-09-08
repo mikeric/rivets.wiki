@@ -92,12 +92,12 @@ Adds or removes the **[classname]** class on the element when the attribute chan
 
 ### [attribute]
 
-If your binding declaration does not match any of the above routines, it will fallback to use this binding. The binding simply sets the value for whatever attribute specified in **[attribute]** when an observed attribute changes.
+If your binding declaration does not match any of the above routines, it will fallback to use this binding. This binding simply sets the value for the specified **[attribute]**.
 
-```
+```html
 <input type="text" data-placeholder="field.placeholder">
 ```
 
-```
+```html
 <li data-id="item.id">
 ```

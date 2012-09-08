@@ -1,0 +1,103 @@
+A basic rundown on how to use the core binding routines to form binding declarations.
+
+### text
+
+Sets the element's text when an observed attribute changes.
+
+```html
+<h1 data-text="item.title"></h1>
+```
+
+### html
+
+Sets the element's html context when an observed attribute changes.
+
+```html
+<span data-html="item.summary"></span>
+```
+
+### value
+
+Sets the element's value when the attribute changes and sets the object's attribute value when the input element changes (bi-directional).
+
+```html
+<input type="text" data-value="item.title">
+```
+
+### show/hide
+
+Shows or hides the element when the attribute changes (based on the incoming value's truthy/falsey evaluation).
+
+```html
+<section data-show="user.admin">
+  <button>Remove</button>
+</section>
+```
+
+### enabled/disabled
+
+
+Enables or disables the element when the attribute changes (based on the incoming value's truthy/falsey evaluation).
+
+```html
+<button data-enabled="user.isReviewer">Highlight</button>
+```
+
+
+### checked/unchecked
+
+
+Checked or unchecks the element when the attribute changes (based on the incoming value's truthy/falsey evaluation). Also sets the object's attribute value to true/false when the element changes (bi-directional).
+
+Use this instead of *value* when binding to checkboxes or radio buttons.
+
+```html
+<input type="checkbox" data-checked="item.enabled">
+```
+
+### on-[event]
+
+Binds a function to the **[event]** event on the element.
+
+```html
+<button data-on-click="item.destroy">remove</button>
+```
+
+```html
+<div data-on-hover="item.showPreview">preview</div>
+```
+
+### each-[item]
+
+Loops over items in an array and appends bound instances of that element in place. A new context is available on that element and it's children for the iterated **[item]**, which you can also bind to.
+
+Note that all contexts available in the parent binding are still available in the iterated context as well.
+
+```html
+<ul>
+  <li data-each-todo="list.todos">
+    <input type="checkbox" data-checked="todo.done">
+    <span data-text="todo.summary"></span>
+  </li>
+<ul>
+```
+
+### class-[classname]
+
+Adds or removes the **[classname]** class on the element when the attribute changes (based on the incoming value's truthy/falsey evaluation).
+
+```html
+<li data-class-enabled="item.enabled" data-text="item.title"></li>
+```
+
+### [attribute]
+
+If your binding declaration does not match any of the above routines, it will fallback to use this binding. The binding simply sets the value for whatever attribute specified in **[attribute]** when an observed attribute changes.
+
+```
+<input type="text" data-placeholder="field.placeholder">
+```
+
+```
+<li data-id="item.id">
+```

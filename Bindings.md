@@ -47,7 +47,7 @@ Enables or disables the element when the attribute changes (based on the incomin
 ### checked/unchecked
 
 
-Checked or unchecks the element when the attribute changes (based on the incoming value's truthy/falsey evaluation). Also sets the object's attribute value to true/false when the element changes (bi-directional).
+Checks or unchecks the element when the attribute changes (based on the incoming value's truthy/falsey evaluation). Also sets the object's attribute value to true/false when the element changes (bi-directional).
 
 Use this instead of *value* when binding to checkboxes or radio buttons.
 

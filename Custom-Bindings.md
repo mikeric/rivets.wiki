@@ -17,3 +17,19 @@ rivets.routines.addclass = function(el, value) {
   }
 }
 ```
+
+```html
+<i class="icon" data-addclass="item.icon"></i>
+```
+
+Set `item.icon` to `star`:
+
+```html
+<i class="icon star" data-addclass="item.icon"></i>
+```
+
+Set `item.icon` to `retweet`:
+
+```html
+<i class="icon retweet" data-addclass="item.icon"></i>
+```

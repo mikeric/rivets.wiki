@@ -57,7 +57,7 @@ Use this instead of *value* when binding to checkboxes or radio buttons.
 
 ### on-[event]
 
-Binds a function to the **[event]** event on the element.
+Binds a function to the **[event]** event on the element. Will also unbind/bind when the attribute changes.
 
 ```html
 <button data-on-click="item.destroy">remove</button>
@@ -65,6 +65,12 @@ Binds a function to the **[event]** event on the element.
 
 ```html
 <div data-on-hover="item.showPreview">preview</div>
+```
+
+If the function that you're binding to is not accessible through your adapter (likely the case if you're using [Backbone.js](http://backbonejs.org/) or a similar model), make sure to use the adapter bypass syntax:
+
+```html
+<button data-on-click="item:destroy">remove</button>
 ```
 
 ### each-[item]

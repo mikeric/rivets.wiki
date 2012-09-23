@@ -22,14 +22,10 @@ rivets.routines.addclass = function(el, value) {
 <i class="icon" data-addclass="item.icon"></i>
 ```
 
-Set `item.icon` to `star`:
-
 ```html
+<!-- Set item.icon to "star" -->
 <i class="icon star" data-addclass="item.icon"></i>
-```
 
-Set `item.icon` to `retweet`:
-
-```html
+<!-- Set item.icon to "retweet" -->
 <i class="icon retweet" data-addclass="item.icon"></i>
 ```

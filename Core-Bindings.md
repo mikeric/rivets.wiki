@@ -73,7 +73,7 @@ If the function that you're binding to is not accessible through your adapter (l
 <button data-on-click="item:destroy">remove</button>
 ```
 
-Note that when using the bypass syntax, if you change the function after calling `rivets.bind`, the event handler won't get set to the new function.
+Note that when using the bypass syntax, if you change the function after calling `rivets.bind`, the event handler won't get set to the new function. You need to call `binding.sync` at that point, which will unbind the old handler and bind a new one for the new function.
 
 ### each-[item]
 

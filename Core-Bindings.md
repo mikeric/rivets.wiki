@@ -57,7 +57,7 @@ Use this instead of *value* when binding to checkboxes or radio buttons.
 
 ### on-[event]
 
-Binds a function to the **[event]** event on the element. Will also unbind/bind when the attribute changes.
+Binds a function to the **[event]** event on the element. Will also unbind/bind when the attribute changes if going through the adapter.
 
 ```html
 <button data-on-click="item.destroy">remove</button>
@@ -72,6 +72,8 @@ If the function that you're binding to is not accessible through your adapter (l
 ```html
 <button data-on-click="item:destroy">remove</button>
 ```
+
+Note that when using the bypass syntax, if you change the function after calling `rivets.bind`, the event handler won't get set to the new function.
 
 ### each-[item]
 

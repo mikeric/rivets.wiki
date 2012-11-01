@@ -5,7 +5,7 @@ A directory of custom binders. If you've implemented a binding routine that you'
 Adds a new class to the element (using the attribute value) in addition to any existing ones. On subsequent changes, the previously added class is replaced with the new one.
 
 ```javascript
-rivets.routines.addclass = function(el, value) {
+rivets.binders.addclass = function(el, value) {
   if(el.addedClass) {
     $(el).removeClass(el.addedClass)
     delete el.addedClass
@@ -28,4 +28,20 @@ rivets.routines.addclass = function(el, value) {
 
 <!-- Set item.icon to "retweet" -->
 <i class="icon retweet" data-addclass="item.icon"></i>
+```
+
+### src-strict
+
+Similar to `src`, but only updates the element's src attribute if the image url successfully loads.
+
+```javascript
+rivets.binders['src-strict'] = function(el, value) {
+  var img = new Image()
+
+  img.onload = function() {
+    $(el).attr('src', value)
+  }
+
+  img.src = value
+}
 ```

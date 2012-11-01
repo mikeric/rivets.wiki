@@ -1,4 +1,4 @@
-A basic rundown on the core binding routines included with Rivets.js.
+A brief rundown on the core binders included with Rivets.js.
 
 ### text
 

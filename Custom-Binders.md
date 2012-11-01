@@ -1,4 +1,4 @@
-A directory of custom binders. If you've implemented a binding routine that you've found useful, chances are others will to. This is a place to share them. For the core bindingers, check out the [Core Binders](https://github.com/mikeric/rivets/wiki/Core-Bindings) page.
+A directory of custom binders. If you've implemented a binding routine that you've found useful, chances are others will to. This is a place to share them. For the core bindingers, check out the [Core Binders](https://github.com/mikeric/rivets/wiki/Core-Binders) page.
 
 ### addclass
 

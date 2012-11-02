@@ -45,3 +45,36 @@ rivets.binders['src-strict'] = function(el, value) {
   img.src = value
 }
 ```
+
+### append
+
+Appends or removes the value from the array at the specified keypath.
+
+```javascript
+rivets.binders.append = {
+  routine: function(el, value) {
+    el.checked = _.contains(value, el.value)
+  },
+
+  bind: function(el) {
+    var adapter = rivets.config.adapter
+
+    this.callback = function() {
+      currentValue = _.clone(adapter.read(@model, @keypath))
+
+      if(el.value && _.contains(currentValue, el.value)) {
+        newValue = _.without(currentValue, el.value)
+        adapter.publish(@model, @keypath, newValue)
+      } else {
+        currentValue.push(el.value)
+        adapter.publish(@model, @keypath, currentValue)
+      }
+    }
+
+    $(el).on('change', @callback)
+  },
+
+  unbind: function(el) {
+    $(el).off('change', @callback)
+  }
+```

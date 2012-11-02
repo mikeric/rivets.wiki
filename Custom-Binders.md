@@ -77,4 +77,5 @@ rivets.binders.append = {
   unbind: function(el) {
     $(el).off('change', this.callback)
   }
+}
 ```

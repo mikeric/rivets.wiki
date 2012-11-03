@@ -58,16 +58,17 @@ rivets.binders.append = {
 
   bind: function(el) {
     var adapter = rivets.config.adapter
+    var self = this
 
     this.callback = function() {
-      currentValue = _.clone(adapter.read(this.model, this.keypath))
+      currentValue = _.clone(adapter.read(self.model, self.keypath))
 
       if(el.value && _.contains(currentValue, el.value)) {
         newValue = _.without(currentValue, el.value)
-        adapter.publish(this.model, this.keypath, newValue)
+        adapter.publish(self.model, self.keypath, newValue)
       } else {
         currentValue.push(el.value)
-        adapter.publish(this.model, this.keypath, currentValue)
+        adapter.publish(self.model, self.keypath, currentValue)
       }
     }
 

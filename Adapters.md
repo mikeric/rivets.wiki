@@ -1,9 +1,6 @@
 Directory of Rivets.js adapters with compatibility tables for common libraries and frameworks.
 
-### Basic
-
-- Backbone.js (models)
-- Stapes.js (standard modules)
+### Backbone.js models / Stapes.js modules
 
 ```javascript
 rivets.configure({
@@ -11,15 +8,12 @@ rivets.configure({
     subscribe: function(obj, keypath, callback) {
       obj.on("change:" + keypath, callback)
     },
-
     unsubscribe: function(obj, keypath, callback) {
       obj.off("change:" + keypath, callback)
     },
-
     read: function(obj, keypath) {
       return obj.get(keypath)
     },
-
     publish: function(obj, keypath, value) {
       obj.set(keypath, value)
     }
@@ -27,24 +21,46 @@ rivets.configure({
 })
 ```
 
-### CanJS adapter
+### Watch.js
+
 ```javascript
 rivets.configure({
-	adapter: {
-		subscribe: function(obj, keypath, callback) {
-			obj.bind('change', function(ev, attr, how, newVal, oldVal) {
-				callback(newVal);
-			});
-		},
-		unsubscribe: function(obj, keypath, callback) {
-			obj.unbind('change', callback);
-		},
-		read: function(obj, keypath) {
-			return obj.attr(keypath);
-		},
-		publish: function(obj, keypath, value) {
-			obj.attr(keypath, value);
-		}
-	}
-});
+  adapter: {
+    subscribe: function(obj, keypath, callback) {
+      watch(obj, keypath, callback)
+    },
+    unsubscribe: function(obj, keypath, callback) {
+      unwatch(obj, keypath, callback)
+    },
+    read: function(obj, keypath) {
+      return obj[keypath]
+    },
+    publish: function(obj, keypath, value) {
+      obj[keypath] = value
+    }
+  }
+})
+```
+
+### CanJS
+
+```javascript
+rivets.configure({
+  adapter: {
+    subscribe: function(obj, keypath, callback) {
+      obj.bind('change', function(ev, attr, how, newVal, oldVal) {
+        callback(newVal)
+      })
+    },
+    unsubscribe: function(obj, keypath, callback) {
+      obj.unbind('change', callback)
+    },
+    read: function(obj, keypath) {
+      return obj.attr(keypath)
+    },
+    publish: function(obj, keypath, value) {
+      obj.attr(keypath, value)
+    }
+  }
+})
 ```

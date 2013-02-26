@@ -49,3 +49,15 @@ Lower than
 	};
 	
 	data-class-disable="model.foo | lt 4"
+
+Event handler preventDefault
+
+	rivets.formatters.preventDefault = function(value) {
+	  return function(e) {
+	    e.preventDefault();
+	    value.call(this, [e]);
+	    return false;
+	  };
+	};
+	
+	data-on-submit="model:save | preventDefault"

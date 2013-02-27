@@ -49,6 +49,12 @@ Lower than
 	};
 	
 	data-class-disable="model.foo | lt 4"
+	
+Blank
+	
+	rivets.formatters.blank = function (value) {
+		return value == null || value === "";
+	};
 
 Event handler preventDefault
 

@@ -55,6 +55,8 @@ Blank
 	rivets.formatters.blank = function (value) {
 		return value == null || value === "";
 	};
+	
+	data-hide="model.foo | blank"
 
 Event handler preventDefault
 

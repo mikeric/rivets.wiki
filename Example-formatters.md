@@ -63,7 +63,7 @@ Event handler preventDefault
 	rivets.formatters.preventDefault = function(value) {
 	  return function(e) {
 	    e.preventDefault();
-	    value.call(this, [e]);
+	    value.call(this, e);
 	    return false;
 	  };
 	};

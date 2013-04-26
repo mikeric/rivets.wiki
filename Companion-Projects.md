@@ -6,3 +6,4 @@ Some of the libraries and frameworks that work well with or make use of Rivets.j
 - [Dermis](http://wearefractal.com/dermis/) — MVVM framework with built-in data binding
 - [Iota Observable](http://www.helgoboss.org/projects/iota-observable/) — Lightweight observables library
 - [Miso Dataset](http://misoproject.com/dataset/) — Data transformation and management library
+- [Watch.js](https://github.com/melanke/Watch.JS) — Object.observe() counterpart library

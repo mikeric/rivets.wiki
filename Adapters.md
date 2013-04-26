@@ -64,3 +64,7 @@ rivets.configure({
   }
 })
 ```
+
+### Iota Observable
+
+https://github.com/helgoboss/rivets-iota-observable-adapter

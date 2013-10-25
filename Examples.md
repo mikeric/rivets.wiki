@@ -1,4 +1,4 @@
-List of example applications build using Rivets.js.
+Some really basic examples of using Rivets.js.
 
 - [MVVM style todo list using Stapes.js](http://bl.ocks.org/3345763)
-- [Rivets.js + Watch.js demo](http://jsfiddle.net/HCrb2/14/)
+- [Rivets.js 0.5 + Watch.js](http://jsfiddle.net/HCrb2/22/)

@@ -5,7 +5,13 @@ A brief rundown on the core binders included with Rivets.js.
 Sets the element's text when an observed attribute changes.
 
 ```html
-<h1 data-text="item.title"></h1>
+<h1 rv-text="item.name"></h1>
+```
+
+Or by using text content interpolation.
+
+```html
+<h1>{ item.name }</h1>
 ```
 
 ### html
@@ -13,7 +19,7 @@ Sets the element's text when an observed attribute changes.
 Sets the element's html context when an observed attribute changes.
 
 ```html
-<span data-html="item.summary"></span>
+<section rv-html="item.summary"></section>
 ```
 
 ### value
@@ -21,7 +27,7 @@ Sets the element's html context when an observed attribute changes.
 Sets the element's value when the attribute changes and sets the object's attribute value when the input element changes (bi-directional).
 
 ```html
-<input type="text" data-value="item.title">
+<input rv-value="item.name">
 ```
 
 ### show/hide
@@ -29,30 +35,25 @@ Sets the element's value when the attribute changes and sets the object's attrib
 Shows or hides the element when the attribute changes (based on the incoming value's truthy/falsey evaluation).
 
 ```html
-<section data-show="user.admin">
-  <button>Remove</button>
-</section>
+<button rv-show="user.admin">Remove</button>
 ```
 
 ### enabled/disabled
 
-
 Enables or disables the element when the attribute changes (based on the incoming value's truthy/falsey evaluation).
 
 ```html
-<button data-enabled="user.isReviewer">Highlight</button>
+<button rv-enabled="user.editor">Highlight</button>
 ```
 
-
 ### checked/unchecked
-
 
 Checks or unchecks the element when the attribute changes (based on the incoming value's truthy/falsey evaluation). Also sets the object's attribute value to true/false when the element changes (bi-directional).
 
 Use this instead of *value* when binding to checkboxes or radio buttons.
 
 ```html
-<input type="checkbox" data-checked="item.enabled">
+<input type="checkbox" rv-checked="item.enabled">
 ```
 
 ### on-[event]
@@ -60,20 +61,12 @@ Use this instead of *value* when binding to checkboxes or radio buttons.
 Binds a function to the **[event]** event on the element. Will also unbind/bind when the attribute changes if going through the adapter.
 
 ```html
-<button data-on-click="item.destroy">remove</button>
+<button rv-on-click="item.destroy">Remove</button>
 ```
 
 ```html
-<div data-on-hover="item.showPreview">preview</div>
+<span rv-on-hover="item.showPreview">Preview</span>
 ```
-
-If the function that you're binding to is not accessible through your adapter (likely the case if you're using [Backbone.js](http://backbonejs.org/) or a similar model), make sure to use the adapter bypass syntax:
-
-```html
-<button data-on-click="item:destroy">remove</button>
-```
-
-Note that when using the bypass syntax, if you change the function after calling `rivets.bind`, the event handler won't get set to the new function. You need to call `binding.sync` at that point, which will unbind the old handler and bind a new one for the new function.
 
 ### each-[item]
 
@@ -83,9 +76,9 @@ Note that all contexts available in the parent binding are still available in th
 
 ```html
 <ul>
-  <li data-each-todo="list.todos">
-    <input type="checkbox" data-checked="todo.done">
-    <span data-text="todo.summary"></span>
+  <li rv-each-todo="list.todos">
+    <input type="checkbox" rv-checked="todo.done">
+    { todo.summary }
   </li>
 <ul>
 ```
@@ -95,7 +88,7 @@ Note that all contexts available in the parent binding are still available in th
 Adds or removes the **[classname]** class on the element when the attribute changes (based on the incoming value's truthy/falsey evaluation).
 
 ```html
-<li data-class-enabled="item.enabled" data-text="item.title"></li>
+<li rv-class-enabled="item.enabled">{ item.name }</li>
 ```
 
 ### [attribute]
@@ -103,9 +96,9 @@ Adds or removes the **[classname]** class on the element when the attribute chan
 If your binding declaration does not match any of the above routines, it will fallback to use this binding. This binding simply sets the value for the specified **[attribute]**.
 
 ```html
-<input type="text" data-placeholder="field.placeholder">
+<input type="text" rv-placeholder="field.placeholder">
 ```
 
 ```html
-<li data-id="item.id" data-text="item.title"></li>
+<li rv-id="item.id">{ item.title }</li>
 ```

@@ -23,6 +23,7 @@ rivets.configure({
 
 ### Backbone.js models with (partial) support for backbone-relational
 
+https://github.com/azproduction/rivets-backbone-adapter (It supports rivets 0.6.5+)
 https://github.com/BBWeb/RBR/blob/master/rivets-backbone.js
 
 ### Watch.js

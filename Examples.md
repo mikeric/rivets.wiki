@@ -4,4 +4,4 @@ Some really basic examples of using Rivets.js.
 - [Rivets.js 0.5 + Watch.js](http://jsfiddle.net/HCrb2/22/)
 
 Rivets.js with Backbone.js
-- [Backbone.js + Rivets.js = Crazy Delicious](https://github.com/wmdmark/backbone-rivets-example)
+- [Backbone.js + Rivets.js = Crazy Delicious](http://wmdmark.github.io/backbone-rivets-example/)

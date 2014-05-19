@@ -1,4 +1,4 @@
-A directory of custom binders. If you've implemented a binding routine that you've found useful, chances are others will to. This is a place to share them. For the core binders, check out the [Core Binders](https://github.com/mikeric/rivets/wiki/Core-Binders) page.
+A directory of custom binders. If you've implemented a binding routine that you've found useful, chances are others will too. This is a place to share them. For the core binders, check out the [Core Binders](https://github.com/mikeric/rivets/wiki/Core-Binders) page.
 
 ### addclass
 
@@ -79,4 +79,17 @@ rivets.binders.append = {
     $(el).off('change', this.callback)
   }
 }
+```
+
+### style-*
+
+Sets a generic CSS property.
+
+```javascript
+rivets.binders['style-*'] = function(el, value){
+  el.style.setProperty(this.args[0], value);
+};
+```
+```html
+<p rv-style-background-color="item.color">
 ```

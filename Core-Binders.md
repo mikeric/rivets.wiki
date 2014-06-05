@@ -16,7 +16,7 @@ Or by using text content interpolation.
 
 ### html
 
-Sets the element's html context when an observed attribute changes.
+Sets the element's HTML content when an observed attribute changes.
 
 ```html
 <section rv-html="item.summary"></section>

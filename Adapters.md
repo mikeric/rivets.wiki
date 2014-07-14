@@ -85,24 +85,6 @@ rivets.configure({
 
 Rivets adapter for Y.Model.
 
-CoffeeScript:
-```coffeescript
-rivets.adapters[':'] =
-
-  subscribe: (obj, keypath, callback) ->
-    obj.afterHandle = obj.after(keypath + 'Change', callback)
-
-  unsubscribe: (obj, keypath, callback) ->
-    obj.afterHandle?.detach()
-
-  read: (obj, keypath) ->
-    obj.get(keypath)
-
-  publish: (obj, keypath, value) ->
-    obj.set(keypath, value)
-```
-
-JavaScript:
 ```javascript
 rivets.adapters[':'] = {                                            
   subscribe: function(obj, keypath, callback) {                     
@@ -118,4 +100,20 @@ rivets.adapters[':'] = {
   publish: function(obj, keypath, value) {                          
     return obj.set(keypath, value);                                 
   }                                                                 
+```
+
+```coffeescript
+rivets.adapters[':'] =
+
+  subscribe: (obj, keypath, callback) ->
+    obj.afterHandle = obj.after(keypath + 'Change', callback)
+
+  unsubscribe: (obj, keypath, callback) ->
+    obj.afterHandle?.detach()
+
+  read: (obj, keypath) ->
+    obj.get(keypath)
+
+  publish: (obj, keypath, value) ->
+    obj.set(keypath, value)
 ```

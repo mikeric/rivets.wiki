@@ -73,3 +73,43 @@ rivets.configure({
 ### Iota Observable
 
 https://github.com/helgoboss/rivets-iota-observable-adapter
+
+### YUI
+
+Rivets adapter for Y.Model.
+
+CoffeeScript:
+
+```coffeescript
+rivets.adapters[':'] =
+
+  subscribe: (obj, keypath, callback) ->
+    obj.onHandle = obj.after(keypath + 'Change', callback)
+
+  unsubscribe: (obj, keypath, callback) ->
+    obj.onHandle?.detach()
+
+  read: (obj, keypath) ->
+    obj.get(keypath)
+
+  publish: (obj, keypath, value) ->
+    obj.set(keypath, value)
+```
+
+JavaScript
+```javascript
+rivets.adapters[':'] = {                                            
+  subscribe: function(obj, keypath, callback) {                     
+    return obj.onHandle = obj.after(keypath + 'Change', callback);  
+  },                                                                
+  unsubscribe: function(obj, keypath, callback) {                   
+    var _ref;                                                       
+    return (_ref = obj.onHandle) != null ? _ref.detach() : void 0;  
+  },                                                                
+  read: function(obj, keypath) {                                    
+    return obj.get(keypath);                                        
+  },                                                                
+  publish: function(obj, keypath, value) {                          
+    return obj.set(keypath, value);                                 
+  }                                                                 
+```

@@ -1,10 +1,10 @@
 Directory of Rivets.js adapters with compatibility tables for common libraries and frameworks.
 
 * <a href="#backbonejs-models--stapesjs">Backbone.js / Stapes.js</a>
-* <a href="#backbone-relational">Backbone.js with relational support</a>
-* <a href="#can">CanJS</a>
-* <a href="#iota">Iota</a>
-* <a href="#watch">Watch.js</a>
+* <a href="#backbonejs-models-with-partial-support-for-backbone-relational">Backbone.js with relational support</a>
+* <a href="#canjs">CanJS</a>
+* <a href="#iota-observable">Iota</a>
+* <a href="#watchjs">Watch.js</a>
 * <a href="#yui">YUI</a>
 
 ### Backbone.js models / Stapes.js

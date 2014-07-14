@@ -79,15 +79,14 @@ https://github.com/helgoboss/rivets-iota-observable-adapter
 Rivets adapter for Y.Model.
 
 CoffeeScript:
-
 ```coffeescript
 rivets.adapters[':'] =
 
   subscribe: (obj, keypath, callback) ->
-    obj.onHandle = obj.after(keypath + 'Change', callback)
+    obj.afterHandle = obj.after(keypath + 'Change', callback)
 
   unsubscribe: (obj, keypath, callback) ->
-    obj.onHandle?.detach()
+    obj.afterHandle?.detach()
 
   read: (obj, keypath) ->
     obj.get(keypath)
@@ -96,15 +95,15 @@ rivets.adapters[':'] =
     obj.set(keypath, value)
 ```
 
-JavaScript
+JavaScript:
 ```javascript
 rivets.adapters[':'] = {                                            
   subscribe: function(obj, keypath, callback) {                     
-    return obj.onHandle = obj.after(keypath + 'Change', callback);  
+    return obj.afterHandle = obj.after(keypath + 'Change', callback);  
   },                                                                
   unsubscribe: function(obj, keypath, callback) {                   
     var _ref;                                                       
-    return (_ref = obj.onHandle) != null ? _ref.detach() : void 0;  
+    return (_ref = obj.afterHandle) != null ? _ref.detach() : void 0;  
   },                                                                
   read: function(obj, keypath) {                                    
     return obj.get(keypath);                                        

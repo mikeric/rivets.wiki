@@ -12,16 +12,16 @@ Directory of Rivets.js adapters with compatibility tables for common libraries a
 ```javascript
 rivets.configure({
   adapter: {
-    subscribe: function(obj, keypath, callback) {
+    observe: function(obj, keypath, callback) {
       obj.on("change:" + keypath, callback)
     },
-    unsubscribe: function(obj, keypath, callback) {
+    unobserve: function(obj, keypath, callback) {
       obj.off("change:" + keypath, callback)
     },
-    read: function(obj, keypath) {
+    get: function(obj, keypath) {
       return obj.get(keypath)
     },
-    publish: function(obj, keypath, value) {
+    set: function(obj, keypath, value) {
       obj.set(keypath, value)
     }
   }
@@ -38,18 +38,18 @@ rivets.configure({
 ```javascript
 rivets.configure({
   adapter: {
-    subscribe: function(obj, keypath, callback) {
+    observe: function(obj, keypath, callback) {
       obj.bind('change', function(ev, attr, how, newVal, oldVal) {
         callback(newVal)
       })
     },
-    unsubscribe: function(obj, keypath, callback) {
+    unobserve: function(obj, keypath, callback) {
       obj.unbind('change', callback)
     },
-    read: function(obj, keypath) {
+    get: function(obj, keypath) {
       return obj.attr(keypath)
     },
-    publish: function(obj, keypath, value) {
+    set: function(obj, keypath, value) {
       obj.attr(keypath, value)
     }
   }
@@ -65,16 +65,16 @@ https://github.com/helgoboss/rivets-iota-observable-adapter
 ```javascript
 rivets.configure({
   adapter: {
-    subscribe: function(obj, keypath, callback) {
+    observe: function(obj, keypath, callback) {
       watch(obj, keypath, callback)
     },
-    unsubscribe: function(obj, keypath, callback) {
+    unobserve: function(obj, keypath, callback) {
       unwatch(obj, keypath, callback)
     },
-    read: function(obj, keypath) {
+    get: function(obj, keypath) {
       return obj[keypath]
     },
-    publish: function(obj, keypath, value) {
+    set: function(obj, keypath, value) {
       obj[keypath] = value
     }
   }
@@ -87,17 +87,17 @@ Rivets adapter for Y.Model.
 
 ```javascript
 rivets.adapters[':'] = {                                            
-  subscribe: function(obj, keypath, callback) {                     
+  observe: function(obj, keypath, callback) {                     
     return obj.afterHandle = obj.after(keypath + 'Change', callback);  
   },                                                                
-  unsubscribe: function(obj, keypath, callback) {                   
+  unobserve: function(obj, keypath, callback) {                   
     var _ref;                                                       
     return (_ref = obj.afterHandle) != null ? _ref.detach() : void 0;  
   },                                                                
-  read: function(obj, keypath) {                                    
+  get: function(obj, keypath) {                                    
     return obj.get(keypath);                                        
   },                                                                
-  publish: function(obj, keypath, value) {                          
+  set: function(obj, keypath, value) {                          
     return obj.set(keypath, value);                                 
   }                                                                 
 ```
@@ -105,15 +105,15 @@ rivets.adapters[':'] = {
 ```coffeescript
 rivets.adapters[':'] =
 
-  subscribe: (obj, keypath, callback) ->
+  observe: (obj, keypath, callback) ->
     obj.afterHandle = obj.after(keypath + 'Change', callback)
 
-  unsubscribe: (obj, keypath, callback) ->
+  unobserve: (obj, keypath, callback) ->
     obj.afterHandle?.detach()
 
-  read: (obj, keypath) ->
+  get: (obj, keypath) ->
     obj.get(keypath)
 
-  publish: (obj, keypath, value) ->
+  set: (obj, keypath, value) ->
     obj.set(keypath, value)
 ```

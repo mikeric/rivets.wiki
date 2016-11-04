@@ -7,5 +7,4 @@ Some of the libraries and frameworks that work well with or make use of Rivets.j
 - [Iota Observable](http://www.helgoboss.org/projects/iota-observable/) — Lightweight observables library
 - [Miso Dataset](http://misoproject.com/dataset/) — Data transformation and management library
 - [Watch.js](https://github.com/melanke/Watch.JS) — Object.observe() counterpart library
-- [Witch] (http://witch.io) - A witchery JavaScript MVC, based on Rivets and Watch.js
 - [YUI](http://yuilibrary.com) - Yahoo!'s JavaScript library.

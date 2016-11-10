@@ -116,3 +116,7 @@ rivets.binders['selectize-value'] = {
   }
 };
 ```
+
+```html
+<select data-role="selectize" rv-selectize-value="data.contact.countryOfResidenceId" rv-on-change="controller.countryOfResidenceIdChanged" name="contact[country_of_residence_id]">
+```

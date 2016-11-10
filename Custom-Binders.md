@@ -93,3 +93,26 @@ rivets.binders['style-*'] = function(el, value){
 ```html
 <p rv-style-background-color="item.color">
 ```
+
+### selectize-value
+
+Adds value binder for (Selectize.js)[https://github.com/selectize/selectize.js].
+
+```javascript
+rivets.binders['selectize-value'] = {
+  routine: function(el, value) {
+    if (value !== el.selectize.getValue()) {
+      return el.selectize.setValue(value, true);
+    }
+  },
+  getValue: function(el) {
+    return el.selectize.getValue();
+  },
+  bind: function(el) {
+    return el.selectize.on('change', this.publish);
+  },
+  unbind: function(el) {
+    return el.selectize.off('change', this.publish);
+  }
+};
+```

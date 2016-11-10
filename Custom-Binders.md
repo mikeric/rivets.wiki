@@ -96,7 +96,7 @@ rivets.binders['style-*'] = function(el, value){
 
 ### selectize-value
 
-Adds value binder for (Selectize.js)[https://github.com/selectize/selectize.js].
+Adds value binder for [Selectize.js](https://github.com/selectize/selectize.js).
 
 ```javascript
 rivets.binders['selectize-value'] = {

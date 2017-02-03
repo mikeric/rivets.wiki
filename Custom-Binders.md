@@ -120,3 +120,27 @@ rivets.binders['selectize-value'] = {
 ```html
 <select data-role="selectize" rv-selectize-value="data.contact.countryOfResidenceId" rv-on-change="controller.countryOfResidenceIdChanged" name="contact[country_of_residence_id]">
 ```
+
+### order
+
+Orders DOM elements based on a bound value
+
+```javascript
+rivets.binders['order'] = function(el, value){
+    el.setAttribute("data-order-value",value);
+    if(el.parentNode===null) return;
+    var siblings = el.parentNode.childNodes;
+    for(var i = 0 ; i < siblings.length ; i++){
+        if(! (siblings[i] instanceof Element)) continue;
+        if(siblings[i].getAttribute("data-order-value")>value){
+            el.parentNode.insertBefore(el, siblings[i]);
+            return;
+        }
+    }
+    el.parentNode.appendChild(el);
+}
+```
+
+```html
+<div rv-order="obj.OrderBy">
+```

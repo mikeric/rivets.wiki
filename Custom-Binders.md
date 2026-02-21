@@ -1,4 +1,4 @@
-A directory of custom binders. If you've implemented a binding routine that you've found useful, chances are others will too. This is a place to share them. For the core binders, check out the [binders reference](/docs/reference.md) page.
+A directory of custom binders. If you've implemented a binding routine that you've found useful, chances are others will too. This is a place to share them. For the core binders, check out the [binder reference](https://github.com/mikeric/rivets/blob/master/docs/reference.md) page.
 
 ### addclass
 
